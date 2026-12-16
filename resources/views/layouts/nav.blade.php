@@ -11,10 +11,12 @@
         \App\Enums\Role::Lecturer => [
             ['lecturer.dashboard', 'Dashboard', 'lecturer.dashboard'],
             ['lecturer.courses.index', 'Mata Kuliah', 'lecturer.courses.*'],
+            ['lecturer.assignments.index', 'Tugas', 'lecturer.assignments.*'],
         ],
         \App\Enums\Role::Student => [
             ['student.dashboard', 'Dashboard', 'student.dashboard'],
             ['student.courses.index', 'Mata Kuliah', 'student.courses.*'],
+            ['student.assignments.index', 'Tugas', 'student.assignments.*'],
         ],
     };
 @endphp

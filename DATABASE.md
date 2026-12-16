@@ -28,3 +28,6 @@ Tabel bawaan Laravel: password_reset_tokens, sessions, cache, jobs.
     User(lecturer) 1-* Course *-* User(student)  (course_members)
     Course 1-* Assignment 1-* Submission *-1 User(student)
     User 1-* Notification ; User 1-* ActivityLog
+
+## Phase 3
+Tidak ada perubahan skema. Tugas diarsipkan (status archived), tidak dihapus. Format file dibatasi ke daftar putih di Assignment::DEFAULT_EXTENSIONS.

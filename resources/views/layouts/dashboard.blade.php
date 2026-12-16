@@ -66,7 +66,7 @@
                 event.preventDefault();
                 return;
             }
-            var button = form.querySelector('button[type="submit"]');
+            var button = event.submitter || form.querySelector('button[type="submit"]');
             if (button) {
                 setTimeout(function () { button.disabled = true; button.textContent = 'Memproses…'; }, 0);
             }

@@ -11,3 +11,8 @@
 - CRUD admin: fakultas, program studi, akun, mata kuliah, pendaftaran peserta.
 - Halaman mata kuliah dosen dan mahasiswa, sidebar per role, komponen UI reusable, activity log.
 - Penghapusan diganti penonaktifan/arsip pada data berelasi. Tanpa migration baru.
+
+## Phase 3
+- Manajemen tugas dosen: buat, ubah, draf, terbit, arsip. Tanpa migration baru.
+- Daftar dan detail tugas mahasiswa, pencatatan dan pemberitahuan perubahan deadline.
+- AssignmentPolicy, Assignment::scopeVisibleToStudent, menu Tugas, tugas pada halaman mata kuliah.

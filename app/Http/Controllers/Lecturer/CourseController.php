@@ -25,6 +25,7 @@ class CourseController extends Controller
         return view('lecturer.courses.show', [
             'course' => $course,
             'students' => $course->students()->with('studyProgram')->orderBy('name')->paginate(25),
+            'assignments' => $course->assignments()->orderByDesc('deadline')->get(),
         ]);
     }
 }

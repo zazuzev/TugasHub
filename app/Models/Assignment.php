@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\AssignmentStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -36,6 +37,18 @@ class Assignment extends Model
             'allow_resubmission' => 'boolean',
             'status' => AssignmentStatus::class,
         ];
+    }
+
+    /**
+     * Satu-satunya definisi "tugas yang boleh dilihat mahasiswa": terbit, sudah tersedia,
+     * mata kuliah aktif, dan mahasiswa terdaftar. Dipakai oleh daftar, detail, dan policy.
+     */
+    public function scopeVisibleToStudent(Builder $query, User $student): Builder
+    {
+        return $query->where('status', AssignmentStatus::Published->value)
+            ->where(fn (Builder $q) => $q->whereNull('available_at')->orWhere('available_at', '<=', now()))
+            ->whereHas('course', fn (Builder $course) => $course->where('is_active', true)
+                ->whereHas('students', fn (Builder $users) => $users->where('users.id', $student->id)));
     }
 
     public function course(): BelongsTo

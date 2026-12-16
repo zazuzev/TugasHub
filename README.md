@@ -73,3 +73,6 @@ Upload dibuat di Phase 4. Jangan jalankan `storage:link` untuk file tugas.
 
 ## Phase 2
 Lihat docs/PHASE2.md, DATABASE.md, dan FEATURES.md. Setelah update: npm run build, php artisan test.
+
+## Phase 3
+Lihat docs/PHASE3.md dan FEATURES.md. Setelah update: npm run build, php artisan test.

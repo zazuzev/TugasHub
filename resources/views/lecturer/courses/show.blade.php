@@ -34,8 +34,29 @@
         <div class="mt-4">{{ $students->links() }}</div>
     @endif
 
-    <section class="mt-8 rounded-xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">Tugas</h3>
-        <p class="mt-2 text-sm text-muted">Pembuatan dan daftar tugas tersedia setelah fitur manajemen tugas selesai dibangun.</p>
-    </section>
+    <div class="mb-3 mt-8 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-semibold">Tugas ({{ $assignments->count() }})</h3>
+        @if ($course->is_active)
+            <x-btn :href="route('lecturer.assignments.create', ['course' => $course->id])">Buat tugas</x-btn>
+        @endif
+    </div>
+    @if ($assignments->isEmpty())
+        <x-empty message="Belum ada tugas untuk mata kuliah ini." />
+    @else
+        <x-table>
+            <thead class="border-b border-line bg-background text-muted">
+                <tr><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Deadline</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+                @foreach ($assignments as $assignment)
+                    <tr>
+                        <td class="px-4 py-3 font-semibold">{{ $assignment->title }}</td>
+                        <td class="px-4 py-3"><x-dt :value="$assignment->deadline" /></td>
+                        <td class="px-4 py-3"><x-assignment-status :status="$assignment->status" /></td>
+                        <td class="px-4 py-3"><x-btn variant="secondary" :href="route('lecturer.assignments.edit', $assignment)">Ubah</x-btn></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </x-table>
+    @endif
 @endsection

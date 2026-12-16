@@ -13,8 +13,23 @@
         <p class="mb-6 max-w-3xl">{{ $course->description }}</p>
     @endif
 
-    <section class="rounded-xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">Tugas</h3>
-        <p class="mt-2 text-sm text-muted">Daftar tugas mata kuliah ini akan tampil di sini setelah fitur manajemen tugas selesai dibangun.</p>
-    </section>
+    <h3 class="mb-3 font-semibold">Tugas ({{ $assignments->count() }})</h3>
+    @if ($assignments->isEmpty())
+        <x-empty message="Belum ada tugas yang diterbitkan untuk mata kuliah ini." />
+    @else
+        <x-table>
+            <thead class="border-b border-line bg-background text-muted">
+                <tr><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Deadline</th><th class="px-4 py-3">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+                @foreach ($assignments as $assignment)
+                    <tr>
+                        <td class="px-4 py-3 font-semibold">{{ $assignment->title }}</td>
+                        <td class="px-4 py-3"><x-dt :value="$assignment->deadline" /></td>
+                        <td class="px-4 py-3"><x-btn variant="secondary" :href="route('student.assignments.show', $assignment)">Detail</x-btn></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </x-table>
+    @endif
 @endsection

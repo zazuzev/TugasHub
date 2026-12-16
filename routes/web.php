@@ -8,8 +8,10 @@ use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Lecturer\AssignmentController as LecturerAssignmentController;
 use App\Http\Controllers\Lecturer\CourseController as LecturerCourseController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
+use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -47,6 +49,8 @@ Route::middleware(['auth', EnsureUserHasRole::class.':student'])
         Route::get('dashboard', StudentDashboardController::class)->name('dashboard');
         Route::get('courses', [StudentCourseController::class, 'index'])->name('courses.index');
         Route::get('courses/{course}', [StudentCourseController::class, 'show'])->name('courses.show');
+        Route::get('assignments', [StudentAssignmentController::class, 'index'])->name('assignments.index');
+        Route::get('assignments/{assignment}', [StudentAssignmentController::class, 'show'])->name('assignments.show');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
@@ -54,6 +58,10 @@ Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
         Route::get('dashboard', LecturerDashboardController::class)->name('dashboard');
         Route::get('courses', [LecturerCourseController::class, 'index'])->name('courses.index');
         Route::get('courses/{course}', [LecturerCourseController::class, 'show'])->name('courses.show');
+
+        Route::resource('assignments', LecturerAssignmentController::class)->except(['show', 'destroy']);
+        Route::patch('assignments/{assignment}/publish', [LecturerAssignmentController::class, 'publish'])->name('assignments.publish');
+        Route::patch('assignments/{assignment}/archive', [LecturerAssignmentController::class, 'archive'])->name('assignments.archive');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':admin'])
