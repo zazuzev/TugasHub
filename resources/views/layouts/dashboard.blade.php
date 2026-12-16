@@ -17,7 +17,7 @@
                 <p class="text-xs text-muted">Satu Tempat untuk Semua Tugas</p>
             </div>
             <nav class="flex-1 space-y-1" aria-label="Navigasi utama">
-                <a href="{{ route($user->role->dashboardRoute()) }}" aria-current="page" class="block rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white">Dashboard</a>
+                @include('layouts.nav')
             </nav>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -35,6 +35,11 @@
                 </div>
             </header>
             <main class="flex-1 p-4 md:p-8">
+                @foreach (['success' => 'bg-success/10 text-success', 'error' => 'bg-danger/10 text-danger'] as $key => $tone)
+                    @if (session($key))
+                        <p role="{{ $key === 'error' ? 'alert' : 'status' }}" class="mb-4 rounded-lg px-4 py-3 text-sm font-semibold {{ $tone }}">{{ session($key) }}</p>
+                    @endif
+                @endforeach
                 @yield('content')
             </main>
         </div>
@@ -52,6 +57,21 @@
             toggle.addEventListener('click', function () { setOpen(sidebar.classList.contains('-translate-x-full')); });
             overlay.addEventListener('click', function () { setOpen(false); });
         })();
+    </script>
+    <script>
+        // Konfirmasi tindakan berisiko (data-confirm) dan status loading pada semua form.
+        document.addEventListener('submit', function (event) {
+            var form = event.target;
+            if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
+                event.preventDefault();
+                return;
+            }
+            var button = form.querySelector('button[type="submit"]');
+            if (button) {
+                setTimeout(function () { button.disabled = true; button.textContent = 'Memproses…'; }, 0);
+            }
+        });
+        window.addEventListener('pageshow', function (event) { if (event.persisted) { window.location.reload(); } });
     </script>
 </body>
 </html>

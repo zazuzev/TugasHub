@@ -1,9 +1,16 @@
 <?php
 
+use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\EnrollmentController;
+use App\Http\Controllers\Admin\FacultyController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Lecturer\CourseController as LecturerCourseController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
+use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
-// Halaman status Phase 0 (dipindah dari '/').
+// Halaman status Phase 0.
 Route::get('/status', function () {
     $database = null;
 
@@ -38,14 +45,31 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware(['auth', EnsureUserHasRole::class.':student'])
     ->prefix('student')->name('student.')->group(function () {
         Route::get('dashboard', StudentDashboardController::class)->name('dashboard');
+        Route::get('courses', [StudentCourseController::class, 'index'])->name('courses.index');
+        Route::get('courses/{course}', [StudentCourseController::class, 'show'])->name('courses.show');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
     ->prefix('lecturer')->name('lecturer.')->group(function () {
         Route::get('dashboard', LecturerDashboardController::class)->name('dashboard');
+        Route::get('courses', [LecturerCourseController::class, 'index'])->name('courses.index');
+        Route::get('courses/{course}', [LecturerCourseController::class, 'show'])->name('courses.show');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('dashboard', AdminDashboardController::class)->name('dashboard');
+
+        Route::resource('faculties', FacultyController::class)->except('show');
+        Route::resource('study-programs', StudyProgramController::class)->except('show')
+            ->parameters(['study-programs' => 'studyProgram']);
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::patch('users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
+        Route::resource('courses', AdminCourseController::class)->except(['show', 'destroy']);
+        Route::patch('courses/{course}/status', [AdminCourseController::class, 'toggleStatus'])->name('courses.status');
+
+        Route::get('enrollments', [EnrollmentController::class, 'index'])->name('enrollments.index');
+        Route::get('enrollments/{course}', [EnrollmentController::class, 'show'])->name('enrollments.show');
+        Route::post('enrollments/{course}', [EnrollmentController::class, 'store'])->name('enrollments.store');
+        Route::delete('enrollments/{course}/students/{student}', [EnrollmentController::class, 'destroy'])->name('enrollments.destroy');
     });
