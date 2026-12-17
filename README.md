@@ -76,3 +76,6 @@ Lihat docs/PHASE2.md, DATABASE.md, dan FEATURES.md. Setelah update: npm run buil
 
 ## Phase 3
 Lihat docs/PHASE3.md dan FEATURES.md. Setelah update: npm run build, php artisan test.
+
+## Phase 4
+Lihat docs/PHASE4.md. Pastikan upload_max_filesize >= 20M dan post_max_size >= 25M di php.ini, lalu: npm run build, php artisan test.

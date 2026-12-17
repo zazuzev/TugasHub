@@ -31,3 +31,6 @@ Tabel bawaan Laravel: password_reset_tokens, sessions, cache, jobs.
 
 ## Phase 3
 Tidak ada perubahan skema. Tugas diarsipkan (status archived), tidak dihapus. Format file dibatasi ke daftar putih di Assignment::DEFAULT_EXTENSIONS.
+
+## Phase 4
+Tidak ada perubahan skema. File pengumpulan: storage/app/private/submissions/{assignment_id}/{student_id}/{uuid}.{ext}. Satu baris submissions per (tugas, mahasiswa); riwayat versi belum ada.

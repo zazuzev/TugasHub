@@ -44,7 +44,29 @@
     </div>
 
     <section class="mt-6 rounded-xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">Pengumpulan</h3>
-        <p class="mt-2 text-sm text-muted">Pengumpulan file tersedia setelah fitur upload selesai dibangun.</p>
+        <h3 class="font-semibold">Pengumpulan Anda</h3>
+        @if ($submission)
+            <p class="mt-2 text-sm">
+                <x-submission-status :submission="$submission" />
+                <span class="font-semibold">{{ $submission->original_filename }}</span>
+                (<x-filesize :bytes="$submission->file_size" />) · <x-dt :value="$submission->submitted_at" />
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <x-btn variant="secondary" :href="route('student.submissions.show', $submission)">Lihat detail</x-btn>
+                @unless ($denyReason)
+                    <x-btn :href="route('student.submissions.create', $assignment)">Ganti file</x-btn>
+                @endunless
+            </div>
+            @if ($denyReason)
+                <p class="mt-3 text-sm text-muted">{{ $denyReason }}</p>
+            @endif
+        @else
+            <p class="mt-2 text-sm text-muted">Anda belum mengumpulkan tugas ini.
+                @if ($assignment->deadline->isPast())
+                    Deadline sudah lewat; pengumpulan akan ditandai terlambat.
+                @endif
+            </p>
+            <div class="mt-3"><x-btn :href="route('student.submissions.create', $assignment)">Kumpulkan tugas</x-btn></div>
+        @endif
     </section>
 @endsection

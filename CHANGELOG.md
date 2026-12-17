@@ -16,3 +16,7 @@
 - Manajemen tugas dosen: buat, ubah, draf, terbit, arsip. Tanpa migration baru.
 - Daftar dan detail tugas mahasiswa, pencatatan dan pemberitahuan perubahan deadline.
 - AssignmentPolicy, Assignment::scopeVisibleToStudent, menu Tugas, tugas pada halaman mata kuliah.
+
+## Phase 4
+- Pengumpulan tugas mahasiswa: upload, validasi file berlapis, storage privat, status terlambat dari jam server, pengumpulan ulang.
+- Riwayat dan detail pengumpulan, unduhan terotorisasi (SubmissionPolicy). Tanpa migration baru.

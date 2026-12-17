@@ -13,6 +13,8 @@ use App\Http\Controllers\Lecturer\CourseController as LecturerCourseController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
+use App\Http\Controllers\Student\SubmissionController as StudentSubmissionController;
+use App\Http\Controllers\SubmissionDownloadController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +46,10 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
+// Unduhan file pengumpulan: pemilik (mahasiswa) atau dosen pengampu; dicek lagi oleh SubmissionPolicy.
+Route::get('submissions/{submission}/download', SubmissionDownloadController::class)
+    ->middleware(['auth', EnsureUserHasRole::class.':student,lecturer'])->name('submissions.download');
+
 Route::middleware(['auth', EnsureUserHasRole::class.':student'])
     ->prefix('student')->name('student.')->group(function () {
         Route::get('dashboard', StudentDashboardController::class)->name('dashboard');
@@ -51,6 +57,10 @@ Route::middleware(['auth', EnsureUserHasRole::class.':student'])
         Route::get('courses/{course}', [StudentCourseController::class, 'show'])->name('courses.show');
         Route::get('assignments', [StudentAssignmentController::class, 'index'])->name('assignments.index');
         Route::get('assignments/{assignment}', [StudentAssignmentController::class, 'show'])->name('assignments.show');
+        Route::get('assignments/{assignment}/submit', [StudentSubmissionController::class, 'create'])->name('submissions.create');
+        Route::post('assignments/{assignment}/submit', [StudentSubmissionController::class, 'store'])->name('submissions.store');
+        Route::get('submissions', [StudentSubmissionController::class, 'index'])->name('submissions.index');
+        Route::get('submissions/{submission}', [StudentSubmissionController::class, 'show'])->name('submissions.show');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])

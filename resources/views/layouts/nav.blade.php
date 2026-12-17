@@ -17,6 +17,7 @@
             ['student.dashboard', 'Dashboard', 'student.dashboard'],
             ['student.courses.index', 'Mata Kuliah', 'student.courses.*'],
             ['student.assignments.index', 'Tugas', 'student.assignments.*'],
+            ['student.submissions.index', 'Pengumpulan', 'student.submissions.*'],
         ],
     };
 @endphp
