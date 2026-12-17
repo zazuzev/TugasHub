@@ -1,81 +1,152 @@
 # TugasHub
-Campus Assignment Management System. Status: **Phase 0 (belum diverifikasi)**.
 
-Stack: Laravel 13, Blade, Tailwind CSS 4, MySQL 8 / MariaDB. Timezone: Asia/Makassar.
+TugasHub adalah aplikasi web untuk membantu pengelolaan tugas kuliah dalam satu tempat. Aplikasi ini memiliki tiga jenis pengguna: admin, dosen, dan mahasiswa.
 
-## Instalasi di Windows
+Repository: https://github.com/zazuzev/TugasHub
 
-### 1. Pasang prasyarat
-- Laragon (https://laragon.org), berisi Apache, PHP, dan MySQL
-- PHP 8.3 atau lebih baru (cek: `php -v`)
-- Composer 2 (cek: `composer -V`)
-- Node.js 22.12+ LTS (cek: `node -v`)
-- Git (cek: `git --version`)
+## Fitur
 
-XAMPP dengan PHP 8.2 tidak cukup.
+### Admin
+- Mengelola fakultas dan program studi.
+- Mengelola akun dosen dan mahasiswa.
+- Mengelola mata kuliah dan pendaftaran mahasiswa.
 
-### 2. Aktifkan ekstensi PHP
-Di Laragon: Menu > PHP > Extensions. Aktifkan curl, fileinfo, mbstring, openssl,
-pdo_mysql, pdo_sqlite, zip. Script setup akan menyebut ekstensi yang masih kurang.
+### Dosen
+- Melihat mata kuliah yang diampu.
+- Membuat, mengubah, menerbitkan, dan mengarsipkan tugas.
+- Mengunduh berkas pengumpulan dari mahasiswa yang berhak diakses.
 
-### 3. Nyalakan MySQL
-Klik **Start All** di Laragon.
+### Mahasiswa
+- Melihat mata kuliah yang diikuti.
+- Melihat tugas beserta instruksi dan tenggat waktu.
+- Mengumpulkan berkas tugas dan melihat riwayat pengumpulan.
 
-### 4. Ekstrak ZIP
-Pilih folder kosong, misalnya `C:\Projects`. Jangan menimpa folder proyek lain.
+### Keamanan dan akses
+- Hak akses dibedakan berdasarkan peran pengguna.
+- Berkas pengumpulan disimpan di penyimpanan privat.
+- Akses unduhan diperiksa di sisi server.
+- Status terlambat ditentukan berdasarkan waktu server.
 
-### 5. Jalankan setup (butuh internet)
-Buka **Laragon Terminal** atau PowerShell:
+## Status pengembangan
 
-    cd C:\Projects\tugashub-phase0
-    powershell -ExecutionPolicy Bypass -File .\setup.ps1
+Phase 0–4 telah diterapkan. Fitur yang sudah tercakup meliputi autentikasi, data akademik, manajemen tugas, serta pengumpulan dan unduhan berkas.
 
-Script memeriksa prasyarat, membuat `tugashub\`, mengatur konfigurasi,
-menginstal dependency, build asset, menjalankan test, dan `git init`.
-Composer juga membuat `database\database.sqlite` bawaan Laravel; aplikasi tetap memakai MySQL.
+Penilaian, feedback, publikasi nilai, dan notifikasi direncanakan pada Phase 5 dan belum termasuk fitur yang selesai pada versi ini.
 
-### 6. Buat database
-Pakai nama yang belum dipakai proyek lain.
+## Teknologi
 
-    mysql -u root -p -e "CREATE DATABASE tugashub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+- PHP 8.3+
+- Laravel 13
+- MySQL 8 / MariaDB
+- Blade
+- Tailwind CSS 4
+- Vite
+- PHPUnit
 
-Jika root tanpa password (bawaan Laragon), tekan Enter saat diminta.
-Bisa juga lewat HeidiSQL. Jika database `tugashub` sudah ada, pilih nama lain.
+Zona waktu aplikasi: Asia/Makassar.
 
-### 7. Sesuaikan .env
-Buka `tugashub\.env`, isi `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` sesuai MySQL Anda.
-File `.env` tidak boleh di-commit (sudah ada di `.gitignore` bawaan Laravel).
+## Menjalankan secara lokal
 
-### 8. Verifikasi
+### 1. Siapkan kebutuhan
 
-    cd tugashub
-    php artisan db:show
-    php artisan test
-    php artisan serve
+Pastikan perangkat sudah memiliki:
+- PHP 8.3 atau lebih baru
+- Composer 2
+- Node.js dan npm
+- MySQL 8 atau MariaDB
+- Git
 
-Buka http://127.0.0.1:8000. Harus tampil "Database MySQL terhubung".
+Aktifkan ekstensi PHP yang dibutuhkan Laravel dan aplikasi, termasuk `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, dan `zip`.
 
-**Jangan jalankan `php artisan migrate`**; migration inti disusun di Phase 1.
+### 2. Clone repository
 
-## Jika setup gagal
-Simpan pesan error. Setup tidak mau menimpa folder `tugashub` yang sudah ada.
-Untuk mengulang, ganti nama folder hasil setup yang gagal itu, lalu jalankan lagi.
+```bash
+git clone https://github.com/zazuzev/TugasHub.git
+cd TugasHub
+```
 
-## Linux / macOS
-`bash setup.sh`, lalu lanjut dari langkah 6.
+### 3. Pasang dependency
 
-## Penyimpanan file
-Disk default `local` (`storage/app/private`), tidak disajikan lewat URL publik.
-Upload dibuat di Phase 4. Jangan jalankan `storage:link` untuk file tugas.
+```bash
+composer install
+npm install
+```
 
-## Pengujian
-`php artisan test` memakai SQLite in-memory; aplikasi memakai MySQL.
+### 4. Siapkan environment
 
-## Phase 2
-Lihat docs/PHASE2.md, DATABASE.md, dan FEATURES.md. Setelah update: npm run build, php artisan test.
+Di PowerShell, jalankan:
 
-## Phase 3
-Lihat docs/PHASE3.md dan FEATURES.md. Setelah update: npm run build, php artisan test.
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
 
-## Phase 4
-Lihat docs/PHASE4.md. Pastikan upload_max_filesize >= 20M dan post_max_size >= 25M di php.ini, lalu: npm run build, php artisan test.
+Sesuaikan konfigurasi database pada file `.env`, terutama:
+
+```dotenv
+APP_NAME=TugasHub
+APP_ENV=local
+APP_DEBUG=true
+APP_TIMEZONE=Asia/Makassar
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tugashub
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database `tugashub` di MySQL sebelum menjalankan migration. Sesuaikan nama database, username, dan password dengan konfigurasi lokal masing-masing.
+
+### 5. Jalankan migration dan data demo
+
+```bash
+php artisan migrate --seed
+```
+
+Seeder demo hanya berjalan pada environment `local` atau `testing`. Seeder membuat akun dan data contoh; password demo acak akan ditampilkan di terminal jika `DEMO_PASSWORD` tidak diatur.
+
+Jangan gunakan data demo atau password demo di lingkungan production.
+
+### 6. Build asset dan jalankan aplikasi
+
+```bash
+npm run build
+php artisan serve
+```
+
+Buka http://127.0.0.1:8000 di browser.
+
+Untuk pengembangan frontend, gunakan `npm run dev` pada terminal terpisah.
+
+## Menjalankan pengujian
+
+```bash
+php artisan test
+```
+
+Pengujian menggunakan konfigurasi database test yang terpisah dari database MySQL lokal. Pada pemeriksaan terakhir selama pengembangan Phase 4, suite menghasilkan 152 test lulus. Jalankan kembali test setelah melakukan perubahan untuk memastikan hasil terkini.
+
+## Konfigurasi upload
+
+Untuk menerima berkas hingga 20 MB, atur nilai berikut pada `php.ini`:
+
+```ini
+upload_max_filesize=20M
+post_max_size=25M
+```
+
+Restart layanan web setelah mengubah konfigurasi PHP. Berkas pengumpulan disimpan secara privat dan tidak boleh dipublikasikan melalui `storage:link`.
+
+## Dokumentasi
+
+- `FEATURES.md` — ringkasan fitur yang sudah tersedia dan yang belum dibuat.
+- `DATABASE.md` — struktur dan catatan database.
+- `docs/PHASE2.md` — data akademik.
+- `docs/PHASE3.md` — manajemen tugas.
+- `docs/PHASE4.md` — pengumpulan tugas dan penyimpanan berkas.
+
+## Catatan
+
+TugasHub masih dalam pengembangan. Beberapa fitur belum tersedia dan dicatat pada bagian status pengembangan serta `FEATURES.md`.
