@@ -26,6 +26,11 @@ TugasHub adalah aplikasi web pengelolaan tugas kuliah yang menghubungkan **admin
 
 ## Application Preview
 
+### Login — Authentication
+Halaman masuk sebagai gerbang akses untuk admin, dosen, dan mahasiswa menggunakan akun kampus yang dikelola administrator.
+
+![TugasHub Login Page](screenshots/login-page.png)
+
 ### Admin — Dashboard
 Ringkasan data akademik dan akses ke pengelolaan pengguna, fakultas, program studi, mata kuliah, serta pendaftaran mahasiswa.
 
