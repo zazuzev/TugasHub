@@ -34,3 +34,6 @@ Tidak ada perubahan skema. Tugas diarsipkan (status archived), tidak dihapus. Fo
 
 ## Phase 4
 Tidak ada perubahan skema. File pengumpulan: storage/app/private/submissions/{assignment_id}/{student_id}/{uuid}.{ext}. Satu baris submissions per (tugas, mahasiswa); riwayat versi belum ada.
+
+## Phase 5
+Migration aditif pada notifications: assignment_id (nullable FK), submission_id (nullable FK), dedupe_key (nullable, unique). Riwayat nilai disimpan di activity_logs (action submission.graded).

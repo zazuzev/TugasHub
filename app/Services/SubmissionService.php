@@ -15,7 +15,11 @@ use Illuminate\Support\Str;
 
 class SubmissionService
 {
-    public function __construct(private SubmissionFileInspector $inspector, private ActivityLogger $log) {}
+    public function __construct(
+        private SubmissionFileInspector $inspector,
+        private ActivityLogger $log,
+        private NotificationService $notifications,
+    ) {}
 
     public function existingFor(User $student, Assignment $assignment): ?Submission
     {
@@ -84,6 +88,12 @@ class SubmissionService
                 ]);
                 $submission->save();
 
+                // Log (ID = identitas unik pengumpulan/penggantian ini) dan notifikasi satu transaksi dengan datanya.
+                $revision = $this->log->record($student, $submission->wasRecentlyCreated ? 'submission.created' : 'submission.replaced', $submission, [
+                    'assignment_id' => $assignment->id, 'is_late' => $submission->is_late, 'size' => $submission->file_size,
+                ]);
+                $this->notifications->submissionReceived($student, $submission, $revision->id);
+
                 return $submission;
             });
         } catch (\Throwable $e) {
@@ -103,10 +113,6 @@ class SubmissionService
                 report($e);
             }
         }
-
-        $this->log->record($student, $submission->wasRecentlyCreated ? 'submission.created' : 'submission.replaced', $submission, [
-            'assignment_id' => $assignment->id, 'is_late' => $submission->is_late, 'size' => $submission->file_size,
-        ]);
 
         return $submission;
     }

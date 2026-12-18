@@ -11,11 +11,13 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Lecturer\AssignmentController as LecturerAssignmentController;
 use App\Http\Controllers\Lecturer\CourseController as LecturerCourseController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
+use App\Http\Controllers\Lecturer\SubmissionController as LecturerSubmissionController;
 use App\Http\Controllers\Student\AssignmentController as StudentAssignmentController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\SubmissionController as StudentSubmissionController;
 use App\Http\Controllers\SubmissionDownloadController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
+use App\Http\Controllers\Student\NotificationController as StudentNotificationController;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -61,6 +63,9 @@ Route::middleware(['auth', EnsureUserHasRole::class.':student'])
         Route::post('assignments/{assignment}/submit', [StudentSubmissionController::class, 'store'])->name('submissions.store');
         Route::get('submissions', [StudentSubmissionController::class, 'index'])->name('submissions.index');
         Route::get('submissions/{submission}', [StudentSubmissionController::class, 'show'])->name('submissions.show');
+        Route::get('notifications', [StudentNotificationController::class, 'index'])->name('notifications.index');
+        Route::post('notifications/read-all', [StudentNotificationController::class, 'readAll'])->name('notifications.read-all');
+        Route::get('notifications/{notification}', [StudentNotificationController::class, 'open'])->whereNumber('notification')->name('notifications.open');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
@@ -72,6 +77,11 @@ Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
         Route::resource('assignments', LecturerAssignmentController::class)->except(['show', 'destroy']);
         Route::patch('assignments/{assignment}/publish', [LecturerAssignmentController::class, 'publish'])->name('assignments.publish');
         Route::patch('assignments/{assignment}/archive', [LecturerAssignmentController::class, 'archive'])->name('assignments.archive');
+
+        Route::get('assignments/{assignment}/submissions', [LecturerSubmissionController::class, 'index'])->name('assignments.submissions');
+        Route::get('submissions/{submission}/grade', [LecturerSubmissionController::class, 'edit'])->name('submissions.grade');
+        Route::put('submissions/{submission}/grade', [LecturerSubmissionController::class, 'update'])->name('submissions.grade.update');
+        Route::patch('submissions/{submission}/publish', [LecturerSubmissionController::class, 'publish'])->name('submissions.publish');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':admin'])

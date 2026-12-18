@@ -20,3 +20,10 @@
 ## Phase 4
 - Pengumpulan tugas mahasiswa: upload, validasi file berlapis, storage privat, status terlambat dari jam server, pengumpulan ulang.
 - Riwayat dan detail pengumpulan, unduhan terotorisasi (SubmissionPolicy). Tanpa migration baru.
+
+## Phase 5
+- Penilaian dan feedback dosen, publikasi nilai, pembaruan nilai setelah terbit, riwayat di activity_logs.
+- Rekap pengumpulan per tugas untuk dosen.
+- Notifikasi mahasiswa: tugas baru, pengumpulan diterima, nilai diterbitkan, feedback baru, pembaruan nilai.
+- Pengingat deadline H-24 dan H-3 lewat scheduler (Windows Task Scheduler), anti-duplikat.
+- Migration aditif: notifications.assignment_id, submission_id, dedupe_key.

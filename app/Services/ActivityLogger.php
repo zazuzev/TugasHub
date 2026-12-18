@@ -9,9 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 /** Mencatat tindakan penting. Jangan pernah mengirim password atau data sensitif ke $metadata. */
 class ActivityLogger
 {
-    public function record(?User $actor, string $action, ?Model $subject = null, array $metadata = []): void
+    /** Mengembalikan baris log; ID-nya dipakai sebagai identitas unik sebuah perubahan (mis. kunci notifikasi). */
+    public function record(?User $actor, string $action, ?Model $subject = null, array $metadata = []): ActivityLog
     {
-        ActivityLog::create([
+        return ActivityLog::create([
             'user_id' => $actor?->id,
             'action' => $action,
             'subject_type' => $subject ? $subject::class : null,

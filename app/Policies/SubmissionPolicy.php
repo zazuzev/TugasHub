@@ -15,15 +15,22 @@ class SubmissionPolicy
             return $submission->student_id === $user->id;
         }
 
-        if ($user->hasRole(Role::Lecturer)) {
-            return $submission->assignment->course->lecturer_id === $user->id;
-        }
-
-        return false;
+        return $this->isCourseLecturer($user, $submission);
     }
 
     public function download(User $user, Submission $submission): bool
     {
         return $this->view($user, $submission);
+    }
+
+    /** Menilai, memberi feedback, dan menerbitkan: hanya dosen pengampu saat ini. */
+    public function grade(User $user, Submission $submission): bool
+    {
+        return $this->isCourseLecturer($user, $submission);
+    }
+
+    private function isCourseLecturer(User $user, Submission $submission): bool
+    {
+        return $user->hasRole(Role::Lecturer) && $submission->assignment->course->lecturer_id === $user->id;
     }
 }

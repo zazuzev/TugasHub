@@ -44,6 +44,9 @@
                         <td class="px-4 py-3">{{ $assignment->submissions_count }}</td>
                         <td class="flex flex-wrap gap-2 px-4 py-3">
                             <x-btn variant="secondary" :href="route('lecturer.assignments.edit', $assignment)">Ubah</x-btn>
+                            @if ($assignment->status !== \App\Enums\AssignmentStatus::Draft)
+                                <x-btn variant="secondary" :href="route('lecturer.assignments.submissions', $assignment)">Pengumpulan</x-btn>
+                            @endif
                             @if ($assignment->status !== \App\Enums\AssignmentStatus::Published)
                                 <form method="POST" action="{{ route('lecturer.assignments.publish', $assignment) }}" data-confirm="Terbitkan tugas ini? Mahasiswa akan dapat melihatnya.">
                                     @csrf @method('PATCH')

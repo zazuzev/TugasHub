@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Lecturer\AssignmentRequest;
 use App\Models\Assignment;
 use App\Services\ActivityLogger;
+use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -14,7 +15,7 @@ use Illuminate\View\View;
 
 class AssignmentController extends Controller
 {
-    public function __construct(private ActivityLogger $log) {}
+    public function __construct(private ActivityLogger $log, private NotificationService $notifications) {}
 
     public function index(Request $request): View
     {
@@ -56,6 +57,9 @@ class AssignmentController extends Controller
         $assignment->save();
 
         $this->log->record($user, 'assignment.created', $assignment, ['status' => $assignment->status->value]);
+        if ($assignment->status === AssignmentStatus::Published) {
+            $this->notifications->assignmentPublished($assignment);
+        }
 
         return redirect()->route('lecturer.assignments.index')
             ->with('success', $assignment->status === AssignmentStatus::Published ? 'Tugas dibuat dan diterbitkan.' : 'Tugas disimpan sebagai draf.');
@@ -111,6 +115,7 @@ class AssignmentController extends Controller
         $assignment->status = AssignmentStatus::Published;
         $assignment->save();
         $this->log->record($request->user(), 'assignment.published', $assignment);
+        $this->notifications->assignmentPublished($assignment);
 
         return back()->with('success', 'Tugas diterbitkan dan terlihat oleh mahasiswa.');
     }
