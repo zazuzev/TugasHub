@@ -1,60 +1,119 @@
 # TugasHub
 
-TugasHub adalah aplikasi web untuk membantu pengelolaan tugas kuliah dalam satu tempat. Aplikasi ini memiliki tiga jenis pengguna: admin, dosen, dan mahasiswa.
+**Satu tempat untuk mengelola tugas akademik.**
 
-Repository: https://github.com/zazuzev/TugasHub
+TugasHub adalah aplikasi web pengelolaan tugas kuliah yang menghubungkan **admin, dosen, dan mahasiswa** dalam satu platform. Aplikasi membantu proses akademik mulai dari pengelolaan data, publikasi tugas, pengumpulan berkas, hingga penilaian dan notifikasi.
+
+<p align="center">
+  <a href="https://github.com/zazuzev/TugasHub">
+    <img src="https://img.shields.io/badge/status-development-blue" alt="Development status">
+  </a>
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/MySQL-8%2B-4479A1?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+</p>
+
+<p align="center">
+  <a href="#application-preview">Preview aplikasi</a> ·
+  <a href="#fitur">Fitur</a> ·
+  <a href="#menjalankan-secara-lokal">Instalasi</a>
+</p>
+
+## Live Demo
+
+**Coming soon.** Aplikasi saat ini masih dijalankan secara lokal untuk pengembangan. Tautan demo publik akan ditambahkan setelah proses deployment selesai.
+
+## Application Preview
+
+### Admin — Dashboard
+Ringkasan data akademik dan akses ke pengelolaan pengguna, fakultas, program studi, mata kuliah, serta pendaftaran mahasiswa.
+
+![TugasHub Admin Dashboard](screenshots/admin-dashboard-page.png)
+
+### Dosen — Manajemen Tugas
+Dosen dapat mengelola tugas, memfilter daftar berdasarkan mata kuliah dan status, menerbitkan tugas, serta memantau jumlah pengumpulan.
+
+![TugasHub Lecturer Assignment Management](screenshots/dosen-tugas-page.png)
+
+### Mahasiswa — Riwayat Pengumpulan
+Mahasiswa dapat melihat berkas yang telah dikumpulkan, waktu pengumpulan, status ketepatan waktu, dan nilai yang tersedia.
+
+![TugasHub Student Submission History](screenshots/mahasiswa-pengumpulan-page.png)
 
 ## Fitur
 
 ### Admin
 - Mengelola fakultas dan program studi.
 - Mengelola akun dosen dan mahasiswa.
-- Mengelola mata kuliah dan pendaftaran mahasiswa.
+- Mengelola mata kuliah.
+- Mengatur dosen pengampu dan pendaftaran mahasiswa.
+- Melihat dashboard ringkasan data akademik.
 
 ### Dosen
 - Melihat mata kuliah yang diampu.
-- Membuat, mengubah, menerbitkan, dan mengarsipkan tugas.
-- Mengunduh berkas pengumpulan dari mahasiswa yang berhak diakses.
+- Membuat tugas sebagai draft, mengubah, menerbitkan, dan mengarsipkan tugas.
+- Menentukan instruksi dan deadline tugas.
+- Melihat serta mengunduh pengumpulan mahasiswa yang berhak diakses.
+- Memberikan nilai dan feedback.
+- Menyimpan nilai sebagai draft dan menerbitkan nilai.
+- Memperbarui nilai yang telah diterbitkan dengan pencatatan riwayat perubahan.
 
 ### Mahasiswa
 - Melihat mata kuliah yang diikuti.
-- Melihat tugas beserta instruksi dan tenggat waktu.
-- Mengumpulkan berkas tugas dan melihat riwayat pengumpulan.
+- Melihat tugas, instruksi, dan deadline.
+- Mengunggah serta mengumpulkan berkas tugas.
+- Melihat riwayat pengumpulan dan status keterlambatan.
+- Melihat nilai dan feedback setelah diterbitkan.
+- Menerima notifikasi tugas, pengumpulan, nilai, dan feedback.
+- Melihat serta menandai notifikasi sebagai sudah dibaca.
+
+### Notifikasi dan pengingat
+- Notifikasi tugas baru, submission berhasil, publikasi nilai, feedback, dan pembaruan nilai.
+- Pengingat deadline H-24 dan H-3 untuk mahasiswa yang memenuhi ketentuan.
+- Pencegahan notifikasi duplikat melalui kunci deduplikasi dan mekanisme scheduler.
 
 ### Keamanan dan akses
 - Hak akses dibedakan berdasarkan peran pengguna.
+- Otorisasi tindakan diterapkan melalui policy dan middleware.
 - Berkas pengumpulan disimpan di penyimpanan privat.
 - Akses unduhan diperiksa di sisi server.
-- Status terlambat ditentukan berdasarkan waktu server.
+- Validasi tipe dan ukuran berkas dilakukan sebelum penyimpanan.
+- Status keterlambatan ditentukan berdasarkan waktu aplikasi.
 
-## Status pengembangan
+## Status Pengembangan
 
-Phase 0–4 telah diterapkan. Fitur yang sudah tercakup meliputi autentikasi, data akademik, manajemen tugas, serta pengumpulan dan unduhan berkas.
-
-Penilaian, feedback, publikasi nilai, dan notifikasi direncanakan pada Phase 5 dan belum termasuk fitur yang selesai pada versi ini.
+| Fase | Modul | Status |
+|---|---|---|
+| Phase 0 | Foundation | Selesai |
+| Phase 1 | Authentication & Dashboard | Selesai |
+| Phase 2 | Academic Management | Selesai |
+| Phase 3 | Assignment Management | Selesai |
+| Phase 4 | Submission Management | Selesai |
+| Phase 5 | Grading & Notification | Selesai |
+| Phase 6 | Perencanaan modul berikutnya | Belum dimulai |
 
 ## Teknologi
 
-- PHP 8.3+
-- Laravel 13
-- MySQL 8 / MariaDB
-- Blade
-- Tailwind CSS 4
-- Vite
-- PHPUnit
+- **Backend:** PHP 8.3+, Laravel 13
+- **Database:** MySQL 8 / MariaDB
+- **Frontend:** Blade, Tailwind CSS 4
+- **Build tool:** Vite, Node.js, npm
+- **Testing:** PHPUnit
+- **Version control:** Git dan GitHub
 
-Zona waktu aplikasi: Asia/Makassar.
+Zona waktu aplikasi: `Asia/Makassar`.
 
-## Menjalankan secara lokal
+## Menjalankan Secara Lokal
 
-### 1. Siapkan kebutuhan
+### 1. Persyaratan
 
 Pastikan perangkat sudah memiliki:
-- PHP 8.3 atau lebih baru
-- Composer 2
-- Node.js dan npm
-- MySQL 8 atau MariaDB
-- Git
+- PHP 8.3 atau lebih baru.
+- Composer 2.
+- Node.js dan npm.
+- MySQL 8 atau MariaDB.
+- Git.
 
 Aktifkan ekstensi PHP yang dibutuhkan Laravel dan aplikasi, termasuk `fileinfo`, `mbstring`, `openssl`, `pdo_mysql`, dan `zip`.
 
@@ -81,7 +140,7 @@ Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-Sesuaikan konfigurasi database pada file `.env`, terutama:
+Sesuaikan konfigurasi database pada file `.env`:
 
 ```dotenv
 APP_NAME=TugasHub
@@ -116,19 +175,19 @@ npm run build
 php artisan serve
 ```
 
-Buka http://127.0.0.1:8000 di browser.
+Buka [http://127.0.0.1:8000](http://127.0.0.1:8000) di browser.
 
-Untuk pengembangan frontend, gunakan `npm run dev` pada terminal terpisah.
+Untuk pengembangan frontend, jalankan `npm run dev` pada terminal terpisah.
 
-## Menjalankan pengujian
+## Menjalankan Pengujian
 
 ```bash
 php artisan test
 ```
 
-Pengujian menggunakan konfigurasi database test yang terpisah dari database MySQL lokal. Pada pemeriksaan terakhir selama pengembangan Phase 4, suite menghasilkan 152 test lulus. Jalankan kembali test setelah melakukan perubahan untuk memastikan hasil terkini.
+Gunakan konfigurasi database testing yang terpisah dari database lokal. Jalankan kembali seluruh test setelah melakukan perubahan untuk memastikan kondisi terkini.
 
-## Konfigurasi upload
+## Konfigurasi Upload
 
 Untuk menerima berkas hingga 20 MB, atur nilai berikut pada `php.ini`:
 
@@ -141,12 +200,13 @@ Restart layanan web setelah mengubah konfigurasi PHP. Berkas pengumpulan disimpa
 
 ## Dokumentasi
 
-- `FEATURES.md` — ringkasan fitur yang sudah tersedia dan yang belum dibuat.
+- `FEATURES.md` — ringkasan fitur aplikasi.
 - `DATABASE.md` — struktur dan catatan database.
-- `docs/PHASE2.md` — data akademik.
+- `docs/PHASE2.md` — pengelolaan data akademik.
 - `docs/PHASE3.md` — manajemen tugas.
 - `docs/PHASE4.md` — pengumpulan tugas dan penyimpanan berkas.
+- `docs/PHASE5.md` — penilaian, notifikasi, dan scheduler.
 
 ## Catatan
 
-TugasHub masih dalam pengembangan. Beberapa fitur belum tersedia dan dicatat pada bagian status pengembangan serta `FEATURES.md`.
+TugasHub merupakan proyek yang masih dikembangkan. Fitur lanjutan setelah Phase 5 akan ditentukan pada perencanaan fase berikutnya.
