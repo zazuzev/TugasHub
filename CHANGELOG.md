@@ -27,3 +27,9 @@
 - Notifikasi mahasiswa: tugas baru, pengumpulan diterima, nilai diterbitkan, feedback baru, pembaruan nilai.
 - Pengingat deadline H-24 dan H-3 lewat scheduler (Windows Task Scheduler), anti-duplikat.
 - Migration aditif: notifications.assignment_id, submission_id, dedupe_key.
+
+## Phase 6
+- Profil dan ganti password (mahasiswa, dosen). Dashboard memakai data nyata.
+- Header keamanan, throttle upload/penilaian/ganti password, /status hanya lokal.
+- Halaman error berbahasa Indonesia, header baru, drawer mobile, kontras teks, aksesibilitas dasar.
+- Test: proteksi rute, XSS, CSRF, N+1, throttle, profil, dashboard. Dokumentasi: README, TESTING.md, DATABASE.md, FEATURES.md. Tanpa migration.

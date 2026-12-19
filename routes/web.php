@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\StudyProgramController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Lecturer\AssignmentController as LecturerAssignmentController;
 use App\Http\Controllers\Lecturer\CourseController as LecturerCourseController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
@@ -19,23 +20,23 @@ use App\Http\Controllers\SubmissionDownloadController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\NotificationController as StudentNotificationController;
 use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
+Route::middleware(SecurityHeaders::class)->group(function () {
 Route::get('/', HomeController::class)->name('home');
 
-// Halaman status Phase 0.
+// Halaman status Phase 0: hanya untuk lingkungan lokal; selain itu 404 (tidak membocorkan informasi sistem).
 Route::get('/status', function () {
-    $database = null;
+    abort_unless(app()->isLocal(), 404);
 
-    if (app()->isLocal()) {
-        try {
-            DB::connection()->getPdo();
-            $database = true;
-        } catch (\Throwable $e) {
-            report($e);
-            $database = false;
-        }
+    try {
+        DB::connection()->getPdo();
+        $database = true;
+    } catch (\Throwable $e) {
+        report($e);
+        $database = false;
     }
 
     return view('home', ['database' => $database]);
@@ -55,12 +56,14 @@ Route::get('submissions/{submission}/download', SubmissionDownloadController::cl
 Route::middleware(['auth', EnsureUserHasRole::class.':student'])
     ->prefix('student')->name('student.')->group(function () {
         Route::get('dashboard', StudentDashboardController::class)->name('dashboard');
+        Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::put('profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:5,1,password')->name('profile.password');
         Route::get('courses', [StudentCourseController::class, 'index'])->name('courses.index');
         Route::get('courses/{course}', [StudentCourseController::class, 'show'])->name('courses.show');
         Route::get('assignments', [StudentAssignmentController::class, 'index'])->name('assignments.index');
         Route::get('assignments/{assignment}', [StudentAssignmentController::class, 'show'])->name('assignments.show');
         Route::get('assignments/{assignment}/submit', [StudentSubmissionController::class, 'create'])->name('submissions.create');
-        Route::post('assignments/{assignment}/submit', [StudentSubmissionController::class, 'store'])->name('submissions.store');
+        Route::post('assignments/{assignment}/submit', [StudentSubmissionController::class, 'store'])->middleware('throttle:20,1,upload')->name('submissions.store');
         Route::get('submissions', [StudentSubmissionController::class, 'index'])->name('submissions.index');
         Route::get('submissions/{submission}', [StudentSubmissionController::class, 'show'])->name('submissions.show');
         Route::get('notifications', [StudentNotificationController::class, 'index'])->name('notifications.index');
@@ -71,6 +74,8 @@ Route::middleware(['auth', EnsureUserHasRole::class.':student'])
 Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
     ->prefix('lecturer')->name('lecturer.')->group(function () {
         Route::get('dashboard', LecturerDashboardController::class)->name('dashboard');
+        Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::put('profile/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:5,1,password')->name('profile.password');
         Route::get('courses', [LecturerCourseController::class, 'index'])->name('courses.index');
         Route::get('courses/{course}', [LecturerCourseController::class, 'show'])->name('courses.show');
 
@@ -80,8 +85,8 @@ Route::middleware(['auth', EnsureUserHasRole::class.':lecturer'])
 
         Route::get('assignments/{assignment}/submissions', [LecturerSubmissionController::class, 'index'])->name('assignments.submissions');
         Route::get('submissions/{submission}/grade', [LecturerSubmissionController::class, 'edit'])->name('submissions.grade');
-        Route::put('submissions/{submission}/grade', [LecturerSubmissionController::class, 'update'])->name('submissions.grade.update');
-        Route::patch('submissions/{submission}/publish', [LecturerSubmissionController::class, 'publish'])->name('submissions.publish');
+        Route::put('submissions/{submission}/grade', [LecturerSubmissionController::class, 'update'])->middleware('throttle:60,1,grade')->name('submissions.grade.update');
+        Route::patch('submissions/{submission}/publish', [LecturerSubmissionController::class, 'publish'])->middleware('throttle:60,1,grade')->name('submissions.publish');
     });
 
 Route::middleware(['auth', EnsureUserHasRole::class.':admin'])
@@ -101,3 +106,4 @@ Route::middleware(['auth', EnsureUserHasRole::class.':admin'])
         Route::post('enrollments/{course}', [EnrollmentController::class, 'store'])->name('enrollments.store');
         Route::delete('enrollments/{course}/students/{student}', [EnrollmentController::class, 'destroy'])->name('enrollments.destroy');
     });
+});

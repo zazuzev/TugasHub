@@ -12,6 +12,7 @@
             ['lecturer.dashboard', 'Dashboard', 'lecturer.dashboard'],
             ['lecturer.courses.index', 'Mata Kuliah', 'lecturer.courses.*'],
             ['lecturer.assignments.index', 'Tugas', 'lecturer.assignments.*'],
+            ['lecturer.profile.show', 'Profil', 'lecturer.profile.*'],
         ],
         \App\Enums\Role::Student => [
             ['student.dashboard', 'Dashboard', 'student.dashboard'],
@@ -19,10 +20,10 @@
             ['student.assignments.index', 'Tugas', 'student.assignments.*'],
             ['student.submissions.index', 'Pengumpulan', 'student.submissions.*'],
             ['student.notifications.index', 'Notifikasi', 'student.notifications.*'],
+            ['student.profile.show', 'Profil', 'student.profile.*'],
         ],
     };
 @endphp
-@php($unread = $user->hasRole(\App\Enums\Role::Student) ? $user->notifications()->unread()->count() : 0)
 @foreach ($items as $item)
     @php($active = request()->routeIs($item[2]))
     <a href="{{ route($item[0]) }}" @if ($active) aria-current="page" @endif class="block rounded-lg px-3 py-2 text-sm font-semibold {{ $active ? 'bg-primary text-white' : 'text-ink hover:bg-background' }}">{{ $item[1] }}@if ($item[0] === 'student.notifications.index' && $unread > 0) <span class="ml-2 rounded-full bg-danger px-2 py-0.5 text-xs font-bold text-white">{{ $unread }}</span>@endif</a>

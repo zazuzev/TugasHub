@@ -30,6 +30,7 @@
             </div>
             <button id="login-button" type="submit" class="w-full rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-60">Masuk</button>
         </form>
+        <p class="mt-4 text-center text-sm text-muted">Lupa password atau belum punya akun? Hubungi admin kampus.</p>
     </section>
     <script>
         document.getElementById('login-form').addEventListener('submit', function () {

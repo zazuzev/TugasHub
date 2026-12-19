@@ -6,9 +6,10 @@ use Tests\TestCase;
 
 class FoundationTest extends TestCase
 {
-    public function test_status_page_renders(): void
+    public function test_status_page_renders_in_local_environment(): void
     {
         $this->withoutVite();
+        $this->app['env'] = 'local';
 
         $this->get('/status')
             ->assertOk()
@@ -16,11 +17,13 @@ class FoundationTest extends TestCase
             ->assertSee('Fondasi aplikasi berjalan');
     }
 
-    public function test_database_status_is_hidden_outside_local(): void
+    public function test_status_page_is_not_available_outside_local(): void
     {
-        $this->withoutVite();
+        foreach (['testing', 'production'] as $environment) {
+            $this->app['env'] = $environment;
 
-        $this->get('/status')->assertDontSee('Database');
+            $this->get('/status')->assertNotFound()->assertDontSee('Database')->assertDontSee('Fondasi aplikasi');
+        }
     }
 
     public function test_timezone_is_configured(): void

@@ -15,4 +15,15 @@
     --color-warning: #E59A27;
     --color-danger: #DC4545;
     --color-line: #E5E7EB;
+
+    /* Varian gelap untuk TEKS (kontras >= 4,5:1). Warna merek tetap dipakai untuk latar, tombol, dan garis. */
+    --color-success-ink: #0B7A4B;
+    --color-warning-ink: #8A5A00;
+    --color-danger-ink: #B42E2E;
+}
+
+@layer utilities {
+    .text-success { color: var(--color-success-ink); }
+    .text-warning { color: var(--color-warning-ink); }
+    .text-danger { color: var(--color-danger-ink); }
 }
