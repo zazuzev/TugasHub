@@ -96,7 +96,16 @@ Mahasiswa dapat melihat berkas yang telah dikumpulkan, waktu pengumpulan, status
 | Phase 3 | Assignment Management | Selesai |
 | Phase 4 | Submission Management | Selesai |
 | Phase 5 | Grading & Notification | Selesai |
-| Phase 6 | Perencanaan modul berikutnya | Belum dimulai |
+| Phase 6 | Testing & Polish | Selesai |
+
+### Phase 6 — Testing & Polish
+
+- Dashboard mahasiswa dan dosen menampilkan informasi aktivitas dan tugas berdasarkan data aktual.
+- Halaman profil dan penggantian password untuk mahasiswa dan dosen.
+- Security headers, pembatasan percobaan untuk aksi sensitif, serta pembatasan akses endpoint status.
+- Halaman error khusus berbahasa Indonesia dan penyempurnaan navigasi responsif.
+- Penambahan pengujian keamanan, akses berbasis peran, dashboard, dan performa query.
+- Dokumentasi pengujian tersedia di `TESTING.md` dan catatan implementasi di `docs/PHASE6.md`.
 
 ## Teknologi
 
@@ -211,7 +220,9 @@ Restart layanan web setelah mengubah konfigurasi PHP. Berkas pengumpulan disimpa
 - `docs/PHASE3.md` — manajemen tugas.
 - `docs/PHASE4.md` — pengumpulan tugas dan penyimpanan berkas.
 - `docs/PHASE5.md` — penilaian, notifikasi, dan scheduler.
+- `docs/PHASE6.md` — testing, keamanan, dan penyempurnaan aplikasi.
+- `TESTING.md` — panduan menjalankan pengujian otomatis dan pemeriksaan manual.
 
 ## Catatan
 
-TugasHub merupakan proyek yang masih dikembangkan. Fitur lanjutan setelah Phase 5 akan ditentukan pada perencanaan fase berikutnya.
+TugasHub merupakan proyek yang masih dikembangkan. Phase 0–6 telah diselesaikan pada sisi implementasi; persiapan deployment dan evaluasi lingkungan hosting direncanakan pada fase berikutnya.
